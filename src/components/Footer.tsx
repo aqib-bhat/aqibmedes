@@ -1,56 +1,57 @@
-import Box from "@mui/material/Box";
-import { Container, Link, Typography } from "@mui/material";
-
-function Copyright() {
-  return (
-    <Typography variant="body2">
-      {"Copyright ©"}
-      <Link href="https://aqib-bhat.github.io/aqibmedes/" underline="hover">
-        Aqib Niaz Bhat
-      </Link>
-      {"2023 - "}
-      {new Date().getFullYear()}
-      {"."}
-    </Typography>
-  );
-}
+import { Box, Container, IconButton, Link, Stack, Typography } from "@mui/material";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
 export default function Footer() {
   return (
     <Box
-      sx={{
-        backgroundColor: (theme) =>
-          theme.palette.mode === "light"
-            ? theme.palette.grey[200]
-            : theme.palette.grey[800],
-        p: 6,
-        color: "text.secondary",
-      }}
       component="footer"
+      sx={{ borderTop: 1, borderColor: "divider", mt: { xs: 10, md: 14 }, py: 4 }}
     >
-      <Container maxWidth="sm">
-        <Copyright />
-        <Typography variant="body2">
-          Hosted on:{" "}
-          <Link
-            href="https://pages.github.com/"
-            target="_blank"
-            rel="noopener"
-            underline="hover"
-          >
-            GitHub Pages
-          </Link>
-          <br />
-          💾 Source code:
-          <Link
-            href="https://github.com/aqib-bhat/aqibmedes"
-            target="_blank"
-            rel="noopener"
-            underline="hover"
-          >
-            my GitHub repository named 'aqibmedes'
-          </Link>
-        </Typography>
+      <Container maxWidth="lg">
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={2}
+          sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" } }}
+        >
+          <Typography variant="body2" color="text.secondary">
+            © 2023–{new Date().getFullYear()} Aqib Niaz Bhat · Hosted on{" "}
+            <Link href="https://pages.github.com/" target="_blank" rel="noopener" color="inherit">
+              GitHub Pages
+            </Link>{" "}
+            ·{" "}
+            <Link
+              href="https://github.com/aqib-bhat/aqibmedes"
+              target="_blank"
+              rel="noopener"
+              color="inherit"
+            >
+              Source code
+            </Link>
+          </Typography>
+          <Stack direction="row" spacing={0.5} sx={{ ml: { xs: -1, sm: 0 } }}>
+            <IconButton
+              href="https://www.linkedin.com/in/aqibbhat"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              size="small"
+              sx={{ color: "text.secondary", "&:hover": { color: "text.primary" } }}
+            >
+              <LinkedInIcon fontSize="small" />
+            </IconButton>
+            <IconButton
+              href="https://github.com/aqib-bhat"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+              size="small"
+              sx={{ color: "text.secondary", "&:hover": { color: "text.primary" } }}
+            >
+              <GitHubIcon fontSize="small" />
+            </IconButton>
+          </Stack>
+        </Stack>
       </Container>
     </Box>
   );
